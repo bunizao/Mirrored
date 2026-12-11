@@ -1,0 +1,62 @@
+# 🪞 Mirrored by https://github.com/bunizao/Mirrored · source: https://github.com/NSRingo/TV
+name: " iRingo: 📺 TVKit"
+desc: |-
+  全面自定义「TV app」功能
+openUrl: "https://nsringo.github.io/preferences/"
+author: |-
+  VirgilClyne[https://github.com/VirgilClyne]
+homepage: "https://NSRingo.github.io/guide/apple-tv"
+icon: "https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png"
+category: " iRingo"
+date: "2026-12-11 10:21:37"
+version: "4.0.0"
+
+rules:
+  - DOMAIN,known-issues.apple.com,REJECT-DROP
+
+http:
+  mitm:
+    - "uts-api.itunes.apple.com"
+    - "umc-tempo-api.apple.com"
+    - "play-cdn.itunes.apple.com"
+    - "play-edge-cdn.itunes.apple.com"
+    - "nsringo.github.io"
+  url-rewrite:
+    - ^https?:\/\/play-cdn\.itunes\.apple\.com https://play.itunes.apple.com header
+    - ^https?:\/\/play-edge-cdn\.itunes\.apple\.com https://play-edge.itunes.apple.com header
+  script:
+    - match: ^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$
+      name: PreferencePanes.API
+      type: request
+      require-body: true
+      max-size: 65536
+    - match: ^https:\/\/nsringo\.github\.io\/api\/TVKit(?:\?.*)?$
+      name: 📺 TVKit.Config
+      type: request
+      require-body: false
+    - match: https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/
+      name: TVKit.request
+      type: request
+      require-body: true
+    - match: https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/
+      name: TVKit.response
+      type: response
+      require-body: true
+    - match: ^https?:\/\/umc-tempo-api\.apple\.com\/(v1|v2|v3)\/
+      name: TVKit.request
+      type: request
+      require-body: true
+
+script-providers:
+  PreferencePanes.API:
+    url: https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+    interval: 86400
+  📺 TVKit.Config:
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/config.bundle.js
+    interval: 86400
+  TVKit.request:
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js
+    interval: 86400
+  TVKit.response:
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js
+    interval: 86400

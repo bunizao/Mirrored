@@ -1,0 +1,36 @@
+#!name =  iRingo: 📺 TVKit
+#!desc = 全面自定义「TV app」功能
+#!openUrl = https://nsringo.github.io/preferences/
+#!author = VirgilClyne[https://github.com/VirgilClyne]
+#!homepage = https://NSRingo.github.io/guide/apple-tv
+#!icon = https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png
+#!tag =  iRingo
+#!system = iOS,iPadOS,tvOS,macOS
+#!date = 2026-12-11 10:21:37
+#!version = 4.0.0
+# 🪞 Mirrored by https://github.com/bunizao/Mirrored · source: https://github.com/NSRingo/TV
+
+[Argument]
+ThirdParty = switch,false,tag=启用第三方 App 与 TV app 关联功能,desc=是否将桌面版/macOS版/app版等平台的 TV app 转换至 iPad 版，以启用第三方 App 与 TV app 关联功能(如: Disney+, Prime Video 等)。
+isWorkaroundSSLPinning = switch,true,tag=启用绕过 SSL 证书固定校验,desc=是否绕过播放列表所使用域名的证书固定校验功能，从而恢复对DualSubs的双语字幕支持。
+Locale.Default = select,"AUTO","zh-Hans-CN","zh-Hans-SG","zh-Hans-US","zh-Hant-TW","yue-Hant-HK","en-US","en-GB","en-AU","en-CA","en-IE","ja-JP","ko-KR",tag=[地区] 默认 语言与地区,desc=选择非品牌及无法识别品牌请求的语言与地区；AUTO 保留原请求。
+LumenKey = input,"",tag=[Lumen] 搜索鉴权 X-Lumen-Key,desc=可选，填写 Lumen 官方模块中 X-Lumen-Key 的值；留空时跳过 Lumen 影视搜索，不影响频道入口。
+Storage = select,"PersistentStore","Argument","database",tag=[储存] 配置类型,desc=默认使用 PersistentStore，配置优先级为 database -> $argument -> PersistentStore (BoxJS)；选择 Argument 时为 database -> PersistentStore (BoxJS) -> $argument。
+LogLevel = select,"WARN","OFF","ERROR","INFO","DEBUG","ALL",tag=[调试] 日志等级,desc=选择脚本日志的输出等级，低于所选等级的日志将全部输出。
+
+[Rule]
+DOMAIN,known-issues.apple.com,REJECT-DROP
+
+[Rewrite]
+response if ${url} ~= /^https:\/\/nsringo\.github\.io\/api\/TVKit(?:\?.*)?$/i then response.body.mock_file("json", "https://github.com/NSRingo/TVKit/releases/download/v4.0.0/iRingo.TVKit.PreferencePanes.json", 200) | response.header.add(["X-PreferencePanes-Version", "Cache-Control"], ["4.0.0", "no-store"])
+^https?:\/\/play-cdn\.itunes\.apple\.com header https://play.itunes.apple.com
+^https?:\/\/play-edge-cdn\.itunes\.apple\.com header https://play-edge.itunes.apple.com
+
+[Script]
+http-request ^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ requires-body=1, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js, tag=PreferencePanes.API
+http-request ^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/ script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, requires-body=1, tag=📺 TVKit.uts.request, argument=[{ThirdParty},{isWorkaroundSSLPinning},{Locale.Default},{LumenKey},{Storage},{LogLevel}]
+http-response ^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/ script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js, requires-body=1, tag=📺 TVKit.uts.response, argument=[{ThirdParty},{isWorkaroundSSLPinning},{Locale.Default},{LumenKey},{Storage},{LogLevel}]
+http-request ^https?:\/\/umc-tempo-api\.apple\.com\/(v1|v2|v3)\/ script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, requires-body=1, tag=📺 TVKit.umc.request
+
+[MITM]
+hostname = uts-api.itunes.apple.com, umc-tempo-api.apple.com, play-cdn.itunes.apple.com, play-edge-cdn.itunes.apple.com, nsringo.github.io

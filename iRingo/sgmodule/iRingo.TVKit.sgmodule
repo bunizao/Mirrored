@@ -1,0 +1,31 @@
+#!name =  iRingo: 📺 TVKit
+#!desc = 全面自定义「TV app」功能
+#!openUrl = https://nsringo.github.io/preferences/
+#!author = VirgilClyne[https://github.com/VirgilClyne]
+#!homepage = https://NSRingo.github.io/guide/apple-tv
+#!icon = https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png
+#!category =  iRingo
+#!date = 2026-12-11 10:21:37
+#!version = 4.0.0
+#!arguments = ThirdParty:false,isWorkaroundSSLPinning:true,Locale.Default:"AUTO",LumenKey:"",Storage:"PersistentStore",LogLevel:"WARN"
+#!arguments-desc = ThirdParty: 启用第三方 App 与 TV app 关联功能\n是否将桌面版/macOS版/app版等平台的 TV app 转换至 iPad 版，以启用第三方 App 与 TV app 关联功能(如: Disney+, Prime Video 等)。\n\nisWorkaroundSSLPinning: 启用绕过 SSL 证书固定校验\n是否绕过播放列表所使用域名的证书固定校验功能，从而恢复对DualSubs的双语字幕支持。\n\nLocale.Default: [地区] 默认 语言与地区\n    ├ AUTO: 自动（保留 App 语言与地区）\n    ├ zh-Hans-CN: 简体中文（中国大陆）\n    ├ zh-Hans-SG: 简体中文（新加坡）\n    ├ zh-Hans-US: 简体中文（美国）\n    ├ zh-Hant-TW: 繁体中文（中国台湾）\n    ├ yue-Hant-HK: 粤语繁体（中国香港）\n    ├ en-US: 英语（美国）\n    ├ en-GB: 英语（英国）\n    ├ en-AU: 英语（澳大利亚）\n    ├ en-CA: 英语（加拿大）\n    ├ en-IE: 英语（爱尔兰）\n    ├ ja-JP: 日语（日本）\n    └ ko-KR: 韩语（韩国）\n选择非品牌及无法识别品牌请求的语言与地区；AUTO 保留原请求。\n\nLumenKey: [Lumen] 搜索鉴权 X-Lumen-Key\n可选，填写 Lumen 官方模块中 X-Lumen-Key 的值；留空时跳过 Lumen 影视搜索，不影响频道入口。\n\nStorage: [储存] 配置类型\n    ├ Argument: 优先使用 $argument，其次使用 PersistentStore (BoxJs)，最后使用 database.mjs 的默认配置\n    ├ PersistentStore: 优先使用 PersistentStore (BoxJS)，其次使用 $argument，最后使用 database.mjs 的默认配置\n    └ database: 只使用脚本内置默认配置\n默认使用 PersistentStore，配置优先级为 database -> $argument -> PersistentStore (BoxJS)；选择 Argument 时为 database -> PersistentStore (BoxJS) -> $argument。\n\nLogLevel: [调试] 日志等级\n    ├ OFF: 🔴 关闭\n    ├ ERROR: ❌ 错误\n    ├ WARN: ⚠️ 警告\n    ├ INFO: ℹ️ 信息\n    ├ DEBUG: 🅱️ 调试\n    └ ALL: 全部\n选择脚本日志的输出等级，低于所选等级的日志将全部输出。\n
+# 🪞 Mirrored by https://github.com/bunizao/Mirrored · source: https://github.com/NSRingo/TV
+
+[Rule]
+DOMAIN,known-issues.apple.com,REJECT-DROP
+
+[URL Rewrite]
+^https?:\/\/play-cdn\.itunes\.apple\.com https://play.itunes.apple.com header
+^https?:\/\/play-edge-cdn\.itunes\.apple\.com https://play-edge.itunes.apple.com header
+
+[Map Local]
+^https:\/\/nsringo\.github\.io\/api\/TVKit(?:\?.*)?$ data-type=file data="https://github.com/NSRingo/TVKit/releases/download/v4.0.0/iRingo.TVKit.PreferencePanes.json" status-code=200 header="Content-Type:application/json; charset=utf-8|Cache-Control:no-store|X-PreferencePanes-Version:4.0.0"
+
+[Script]
+PreferencePanes.API = type=http-request, pattern=^https:\/\/nsringo\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$, requires-body=1, max-size=65536, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+📺 TVKit.uts.request = type=http-request, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, argument=ThirdParty="{{{ThirdParty}}}"&isWorkaroundSSLPinning="{{{isWorkaroundSSLPinning}}}"&Locale.Default="{{{Locale.Default}}}"&LumenKey="{{{LumenKey}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 TVKit.uts.response = type=http-response, pattern=^https?:\/\/uts-api\.itunes\.apple\.com\/uts\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js, argument=ThirdParty="{{{ThirdParty}}}"&isWorkaroundSSLPinning="{{{isWorkaroundSSLPinning}}}"&Locale.Default="{{{Locale.Default}}}"&LumenKey="{{{LumenKey}}}"&Storage="{{{Storage}}}"&LogLevel="{{{LogLevel}}}"
+📺 TVKit.umc.request = type=http-request, pattern=^https?:\/\/umc-tempo-api\.apple\.com\/(v1|v2|v3)\/, requires-body=1, script-path=https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js, argument=
+
+[MITM]
+hostname = %APPEND% uts-api.itunes.apple.com, umc-tempo-api.apple.com, play-cdn.itunes.apple.com, play-edge-cdn.itunes.apple.com, nsringo.github.io
