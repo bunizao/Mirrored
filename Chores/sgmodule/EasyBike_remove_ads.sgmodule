@@ -10,7 +10,7 @@
 # 🪞 Mirrored by https://github.com/bunizao/Mirrored · source: https://kelee.one/Tool/Loon/Lpx/EasyBike_remove_ads.lpx
 
 [Script]
-去广告 = type=http-response, pattern=(?i)^https:\/\/mobileconfig-gateway\.hellobike\.com\/api$, script-path=https://kelee.one/Resource/JavaScript/EasyBike/mobileconfig-gateway.js, requires-body=true
+去广告 = type=http-response, pattern=(?i)^https:\/\/mobileconfig-gateway\.hellobike\.com\/api$, script-path=https://github.com/bunizao/Mirrored/raw/main/Chores/js/mobileconfig-gateway.js, requires-body=true
 
 [MITM]
 hostname = %APPEND% mobileconfig-gateway.hellobike.com
