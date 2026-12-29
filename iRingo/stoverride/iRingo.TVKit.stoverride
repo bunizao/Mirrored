@@ -8,8 +8,8 @@ author: |-
 homepage: "https://NSRingo.github.io/guide/apple-tv"
 icon: "https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png"
 category: " iRingo"
-date: "2026-12-11 10:21:37"
-version: "4.0.0"
+date: "2026-12-29 02:56:13"
+version: "4.0.1"
 
 rules:
   - DOMAIN,known-issues.apple.com,REJECT-DROP
@@ -49,14 +49,14 @@ http:
 
 script-providers:
   PreferencePanes.API:
-    url: https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js
+    url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
     interval: 86400
   📺 TVKit.Config:
-    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/config.bundle.js
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.1/config.bundle.js
     interval: 86400
   TVKit.request:
-    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/request.bundle.js
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.1/request.bundle.js
     interval: 86400
   TVKit.response:
-    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.0/response.bundle.js
+    url: https://github.com/NSRingo/TVKit/releases/download/v4.0.1/response.bundle.js
     interval: 86400

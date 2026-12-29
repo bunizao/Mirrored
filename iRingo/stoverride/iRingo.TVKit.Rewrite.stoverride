@@ -7,7 +7,7 @@ author: |-
 homepage: "https://NSRingo.github.io/guide/apple-tv"
 icon: "https://developer.apple.com/assets/elements/icons/apple-tv/apple-tv-128x128.png"
 category: " iRingo"
-date: "2026-12-11 10:21:41"
+date: "2026-12-29 02:56:18"
 
 rules:
   - DOMAIN,known-issues.apple.com,REJECT-DROP
