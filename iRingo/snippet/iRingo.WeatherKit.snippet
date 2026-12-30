@@ -5,8 +5,8 @@
 #!homepage = https://NSRingo.github.io/guide/Weather/weather-kit
 #!icon = https://developer.apple.com/assets/elements/icons/weatherkit/weatherkit-128x128.png
 #!category =  iRingo
-#!date = 2026-12-28 15:49:20
-#!version = 4.0.0
+#!date = 2026-12-30 16:06:48
+#!version = 4.1.0
 # 🪞 Mirrored by https://github.com/bunizao/Mirrored · source: https://github.com/NSRingo/WeatherKit
 
 #[filter_local]
@@ -16,16 +16,16 @@ host, tether.edge.apple, reject
 
 #[rewrite_local]
 # 🌤 WeatherKit.api.v1.availability.response
-^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/availability\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/response.bundle.js
 # 🌤 WeatherKit.api.v1.airQualityScale.request
-^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/ url script-request-header https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/airQualityScale\/ url script-request-header https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/request.bundle.js
 # 🌤 WeatherKit.api.v1.weatherAlerts.response
-^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$) url script-echo-response https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js
-^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$) url script-echo-response https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/request.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=[^&#]*-[0-9]{9}(?:&|$) url script-echo-response https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/request.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v1\/weatherAlerts\?[^#]*&ids=-?[0-9]+(?:\.[0-9]+)?,-?[0-9]+(?:\.[0-9]+)?(?:&|$) url script-echo-response https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/request.bundle.js
 # 🌤 WeatherKit.api.v2.weather.response
-^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v2\/weather\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/response.bundle.js
 # 🌤 WeatherKit.api.v3.weather.response
-^https?:\/\/weatherkit\.apple\.com\/api\/v3\/weather\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.0.0/response.bundle.js
+^https?:\/\/weatherkit\.apple\.com\/api\/v3\/weather\/ url script-response-body https://github.com/NSRingo/WeatherKit/releases/download/v4.1.0/response.bundle.js
 
 #[mitm]
 hostname = weatherkit.apple.com
