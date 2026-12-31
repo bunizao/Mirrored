@@ -398,6 +398,7 @@ YouTube、Netflix、Spotify 等流媒体的双语字幕与歌词增强。 上游
 | iRingo: 📺 TVKit | 全面自定义「TV app」功能 | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/sgmodule/iRingo.TVKit.sgmodule) | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/plugin/iRingo.TVKit.plugin) | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/stoverride/iRingo.TVKit.stoverride) | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/snippet/iRingo.TVKit.snippet) |
 | iRingo: 📺 TVKit (Rewrite) | 全面自定义「TV app」功能 | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/sgmodule/iRingo.TVKit.Rewrite.sgmodule) | — | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/stoverride/iRingo.TVKit.Rewrite.stoverride) | — |
 | iRingo: 🌤 WeatherKit | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空… | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/sgmodule/iRingo.WeatherKit.sgmodule) | — | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/stoverride/iRingo.WeatherKit.stoverride) | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/snippet/iRingo.WeatherKit.snippet) |
+| iRingo: 🌤 WeatherKit (Rewrite) | iOS 18 & macOS 15 & watchOS 11 1.解锁全部天气功能 2.修改空… | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/sgmodule/iRingo.WeatherKit.Rewrite.sgmodule) | — | [链接](https://raw.githubusercontent.com/bunizao/Mirrored/main/iRingo/stoverride/iRingo.WeatherKit.Rewrite.stoverride) | — |
 
 ## 📜 规则集与脚本
 
